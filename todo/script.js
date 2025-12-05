@@ -77,5 +77,36 @@ function createTask(text) {
   });
 
   subContainer.append(subInput, subAddBtn);
-  card.append(taskRow,
+  card.append(taskRow, subContainer);
+
+  return card;
+}
+
+function checkEmpty() {
+  if (!taskList.querySelector('.task-card')) {
+    taskList.innerHTML = `<div class="empty">No tasks yet. Add your first task!</div>`;
+  }
+}
+
+addTaskBtn.addEventListener('click', () => {
+  const text = newTaskInput.value.trim();
+  if (!text) return;
+  if (taskList.querySelector('.empty')) taskList.innerHTML = '';
+  const taskCard = createTask(text);
+  taskList.appendChild(taskCard);
+  newTaskInput.value = '';
+});
+
+newTaskInput.addEventListener('keypress', e => {
+  if (e.key === 'Enter') addTaskBtn.click();
+});
+
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase();
+  const tasks = taskList.querySelectorAll('.task-card');
+  tasks.forEach(task => {
+    const text = task.querySelector('.task-text').textContent.toLowerCase();
+    task.style.display = text.includes(query) ? 'flex' : 'none';
+  });
+});
 
